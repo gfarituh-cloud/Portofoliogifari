@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ahmad Gifari | Portofolio Gelap Oranye</title>
+  <!-- Google Fonts: Poppins untuk kesan modern dan bersih -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (gratis) untuk ikon tambahan -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0c0c0c;  /* dasar sangat gelap */
+      font-family: 'Inter', sans-serif;
+      color: #ecedee;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* tema gelap + aksen oranye terang (#f97316) dan oranye gelap (#ea580c) */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* header & profil */
+    .profile-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+      background: rgba(20, 20, 22, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+    }
+
+    /* area foto profil : lingkaran dengan placeholder ikon, bisa diganti gambar nanti */
+    .photo-frame {
+      flex-shrink: 0;
+      width: 160px;
+      height: 160px;
+      background: #1f1f24;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 3px solid #f97316;
+      box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.2), 0 10px 25px -5px black;
+      transition: 0.2s;
+    }
+
+    /* tempat foto profil: gambar akan memenuhi area jika disediakan */
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* jika belum ada gambar, tampilkan ikon/user default */
+    .photo-placeholder {
+      font-size: 4rem;
+      color: #f97316;
+      opacity: 0.8;
+    }
+
+    .profile-info h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 30%, #f97316 80%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .profile-info .title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #f97316;
+      margin-top: 0.5rem;
+      letter-spacing: 0.3px;
+      display: inline-block;
+      border-left: 3px solid #f97316;
+      padding-left: 0.75rem;
+    }
+
+    .profile-info .desc {
+      margin-top: 1rem;
+      color: #cdd0d4;
+      max-width: 550px;
+    }
+
+    .social-links {
+      margin-top: 1.3rem;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .social-links a {
+      color: #b0b3b8;
+      background: #1e1e24;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.2s;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      background: #f97316;
+      color: #0c0c0c;
+      transform: translateY(-3px);
+    }
+
+    /* grid untuk portofolio / karya */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 2rem 0 1.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title i {
+      color: #f97316;
+      font-size: 1.7rem;
+    }
+    .section-title:after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, #f97316, transparent);
+      margin-left: 1rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1rem;
+    }
+
+    .project-card {
+      background: #131316;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid #2a2a2e;
+      transition: all 0.25s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .project-card:hover {
+      border-color: #f97316;
+      transform: translateY(-6px);
+      background: #18181c;
+    }
+
+    .project-icon {
+      font-size: 2rem;
+      color: #f97316;
+      margin-bottom: 1rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.8rem 0;
+    }
+
+    .tag {
+      background: #25252c;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: #f97316;
+      letter-spacing: 0.3px;
+    }
+
+    .project-card p {
+      color: #b0b5bd;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #f97316;
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.85rem;
+      border-bottom: 1px dashed #f97316;
+      transition: 0.2s;
+    }
+
+    .project-link:hover {
+      gap: 10px;
+      color: #ff9f4a;
+    }
+
+    /* keahlian dan alat */
+    .skills-section {
+      margin-top: 2rem;
+      background: #0f0f12;
+      border-radius: 1.5rem;
+      padding: 1.5rem;
+      border: 1px solid #25252c;
+    }
+
+    .skills-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .skill-item {
+      background: #1a1a1f;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-left: 3px solid #f97316;
+    }
+
+    .skill-item i {
+      color: #f97316;
+      width: 20px;
+    }
+
+    /* footer / kontak */
+    .footer-contact {
+      margin-top: 3rem;
+      text-align: center;
+      padding: 1.8rem;
+      border-top: 1px solid #25252c;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #8e929b;
+    }
+
+    .contact-info a {
+      color: #f97316;
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    /* tombol sederhana untuk mengganti foto (opsional, user bisa ganti manual nanti) */
+    .photo-note {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .profile-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+      }
+      .profile-info .title {
+        border-left: none;
+        padding-left: 0;
+        border-bottom: 2px solid #f97316;
+        padding-bottom: 5px;
+      }
+      .social-links {
+        justify-content: center;
+      }
+      .section-title:after {
+        display: none;
+      }
+      .footer-contact {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- Bagian Profil dengan area foto yang siap diisi -->
+  <div class="profile-section">
+    <div class="photo-frame" id="profilePhotoContainer">
+      <!-- Area untuk foto profil nanti: placeholder ikon user, 
+           user bisa mengganti dengan mengupload atau mengganti src img 
+           Kita sertakan img hidden awal, atau pakai placeholder ikon -->
+      <div id="photoPlaceholder" class="photo-placeholder">
+        <i class="fas fa-user-astronaut"></i>
+      </div>
+      <img id="profileImage" src="" alt="Foto Profil" style="display: none;">
+    </div>
+    <div class="profile-info">
+      <h1>Ahmad Gifari</h1>
+      <div class="title">UI/UX Designer & Frontend Enthusiast</div>
+      <div class="desc">
+        Membangun pengalaman digital yang intuitif dengan sentuhan modern. 
+        Fokus pada desain antarmuka yang responsif dan estetika gelap terang berciri khas oranye.
+      </div>
+      <div class="social-links">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+      </div>
+      <!-- Catatan kecil: area foto bisa diisi via ganti gambar -->
+      <div class="photo-note">
+        <i class="fas fa-camera"></i> Tempat foto profil — klik atau ganti gambar nanti
+      </div>
+    </div>
+  </div>
+
+  <!-- Project / Portofolio sederhana -->
+  <div class="section-title">
+    <i class="fas fa-layer-group"></i> 
+    <span>Karya Terbaru</span>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-icon"><i class="fas fa-mobile-alt"></i></div>
+      <h3>Traveloka Redesign</h3>
+      <div class="project-tags"><span class="tag">UI/UX</span><span class="tag">Mobile</span><span class="tag">Figma</span></div>
+      <p>Pengalaman pemesanan tiket yang lebih minimalis dengan aksen oranye gelap, fokus aksesibilitas.</p>
+      <a href="#" class="project-link">Lihat proyek <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="project-card">
+      <div class="project-icon"><i class="fas fa-chart-line"></i></div>
+      <h3>Dashboard Analytics</h3>
+      <div class="project-tags"><span class="tag">Dashboard</span><span class="tag">React</span><span class="tag">Tailwind</span></div>
+      <p>Platform analitik realtime dengan mode gelap dan aksen oranye, visual data interaktif.</p>
+      <a href="#" class="project-link">Lihat proyek <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="project-card">
+      <div class="project-icon"><i class="fas fa-store"></i></div>
+      <h3>GifariStore E‑commerce</h3>
+      <div class="project-tags"><span class="tag">Web Design</span><span class="tag">UX Research</span></div>
+      <p>Konsep toko daring dengan navigasi mudah, palet gelap oranye untuk meningkatkan fokus produk.</p>
+      <a href="#" class="project-link">Lihat proyek <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <!-- Keahlian & Tools -->
+  <div class="skills-section">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 0.5rem;">
+      <i class="fas fa-code" style="color:#f97316; font-size: 1.5rem;"></i>
+      <h2 style="font-size: 1.5rem; font-weight: 600;">Keahlian & Tools</h2>
+    </div>
+    <div class="skills-flex">
+      <span class="skill-item"><i class="fab fa-figma"></i> Figma</span>
+      <span class="skill-item"><i class="fab fa-react"></i> React.js</span>
+      <span class="skill-item"><i class="fab fa-css3-alt"></i> Tailwind CSS</span>
+      <span class="skill-item"><i class="fas fa-palette"></i> UI/UX Design</span>
+      <span class="skill-item"><i class="fas fa-database"></i> Firebase</span>
+      <span class="skill-item"><i class="fab fa-git-alt"></i> Git & Github</span>
+      <span class="skill-item"><i class="fas fa-mobile"></i> Responsive Design</span>
+    </div>
+  </div>
+
+  <!-- Footer & kontak sederhana -->
+  <div class="footer-contact">
+    <div>© 2026 Ahmad Gifari — Portofolio Gelap Oranye</div>
+    <div class="contact-info">
+      <i class="far fa-envelope"></i> 
+      <a href="mailto:ahmad.gifari@example.com">ahmad.gifari@example.com</a> &nbsp;|&nbsp;
+      <i class="fas fa-phone-alt"></i> +62 812 3456 7890
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT sederhana untuk memudahkan pengguna mengganti foto profil nanti 
+     Fitur: klik pada area foto untuk upload gambar lokal.
+     Karena portofolio sederhana, kita sediakan cara mudah ganti foto profil.
+     Juga support preview langsung tanpa server. -->
+<script>
+  (function() {
+    const photoContainer = document.getElementById('profilePhotoContainer');
+    const placeholderDiv = document.getElementById('photoPlaceholder');
+    const profileImg = document.getElementById('profileImage');
+
+    // Fungsi untuk mengupdate tampilan foto (menampilkan img atau placeholder)
+    function setPhotoFromURL(url) {
+      if (url) {
+        profileImg.src = url;
+        profileImg.style.display = 'block';
+        placeholderDiv.style.display = 'none';
+      } else {
+        profileImg.style.display = 'none';
+        placeholderDiv.style.display = 'flex';
+      }
+    }
+
+    // default: tidak ada foto, tampilkan placeholder astronaut
+    setPhotoFromURL('');
+
+    // Buat tombol atau interaksi klik pada area photo-frame untuk upload foto
+    // Agar lebih intuitif: ketika user mengklik area foto (profil) muncul dialog pilih file
+    // juga sertakan catatan bahwa nanti bisa diganti.
+    const fileInput = document.createElement('input');
+    fileInput.type = 'file';
+    fileInput.accept = 'image/jpeg, image/png, image/jpg, image/webp';
+    fileInput.style.display = 'none';
+    document.body.appendChild(fileInput);
+
+    // event klik pada area foto (termasuk border lingkaran)
+    photoContainer.style.cursor = 'pointer';
+    photoContainer.addEventListener('click', (e) => {
+      e.stopPropagation();
+      fileInput.click();
+    });
+
+    // ketika user memilih file
+    fileInput.addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (file && (file.type.startsWith('image/'))) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          const imageDataUrl = evt.target.result;
+          setPhotoFromURL(imageDataUrl);
+          // simpan ke localStorage opsional agar foto tetap ada setelah refresh (opsi)
+          try {
+            localStorage.setItem('ahmad_gifari_profile_photo', imageDataUrl);
+          } catch(e) { console.warn(e); }
+        };
+        reader.readAsDataURL(file);
+      } else {
+        alert("Silakan pilih file gambar (jpg, png, webp).");
+      }
+    });
+
+    // Cek apakah ada foto tersimpan di localStorage (agar pengguna tidak kehilangan foto setelah refresh)
+    const savedPhoto = localStorage.getItem('ahmad_gifari_profile_photo');
+    if (savedPhoto && savedPhoto.startsWith('data:image')) {
+      setPhotoFromURL(savedPhoto);
+    }
+
+    // juga tambahkan tooltip atau efek hover
+    photoContainer.title = "Klik untuk ganti foto profil";
+
+    // jika user ingin me-reset foto? tidak wajib, tapi jika ingin double click untuk reset? tambahan kecil
+    photoContainer.addEventListener('dblclick', (e) => {
+      e.stopPropagation();
+      if (confirm('Hapus foto profil dan kembali ke placeholder?')) {
+        setPhotoFromURL('');
+        localStorage.removeItem('ahmad_gifari_profile_photo');
+        fileInput.value = ''; // reset input
+      }
+    });
+  })();
+</script>
+<!-- Catatan: 
+     - Tema gelap dengan aksen oranye gelap (background gelap, aksen utama #f97316 dan #ea580c)
+     - Tempat foto profil: lingkaran dengan ikon astronot. User bisa klik untuk upload foto sendiri.
+       Foto akan tersimpan di localStorage agar tidak hilang saat refresh.
+     - Nama: Ahmad Gifari, dengan deskripsi sesuai permintaan.
+     - Seluruh elemen portofolio sederhana namun elegan.
+-->
+</body>
+</html>
+```
